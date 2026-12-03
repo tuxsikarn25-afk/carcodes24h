@@ -78,9 +78,9 @@
 
                 <!-- Status & Actions (ไม่มีปุ่มระบบหลังบ้านสำหรับลูกค้าทั่วไป) -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <div id="bot-status-badge" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span class="text-xs font-medium text-emerald-400">ระบบจ่ายโค้ด: อัตโนมัติ 24 ชม.</span>
+                    <div id="bot-status-badge" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span class="text-xs font-medium text-amber-400">ระบบจ่ายโค้ด: ตรวจสลิปก่อนส่ง</span>
                     </div>
 
                     <button onclick="openCartDrawer()" class="px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs sm:text-sm font-semibold text-blue-300 transition flex items-center gap-1.5">
@@ -113,13 +113,13 @@
         <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-blue-950 via-indigo-950 to-slate-900 border border-blue-800/40 p-6 sm:p-8 mb-8 shadow-2xl">
             <div class="relative z-10 max-w-2xl">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold mb-3">
-                    <i data-lucide="zap" class="w-3.5 h-3.5 text-yellow-400"></i> เพิ่มลงตะกร้ารวมยอดหลายรุ่น • โอนเข้าบัญชีร้าน & แนบสลิปรับโค้ด 24 ชม.
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-yellow-400"></i> เพิ่มลงตะกร้ารวมยอดหลายรุ่น • โอนเข้าบัญชีร้าน & แนบสลิปให้แอดมินตรวจสอบก่อนส่งโค้ด
                 </div>
                 <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
-                    ศูนย์รวมโค้ดรถ Roblox หายาก <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400">ส่งไวใน 3 วินาที</span>
+                    ศูนย์รวมโค้ดรถ Roblox หายาก <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400">ส่งไวหลังตรวจสลิป</span>
                 </h1>
                 <p class="text-gray-300 text-xs sm:text-sm leading-relaxed">
-                    เลือกรุ่นรถซุปเปอร์คาร์ รถแต่ง JDM และแพ็กเกจ VIP เพิ่มลงตะกร้าได้หลายคัน คำนวณยอดรวมพร้อมส่วนลดก่อนชำระเงิน โอนเงินเข้าบัญชีร้านและแนบสลิปเพื่อรับโค้ดทันที
+                    เลือกรุ่นรถซุปเปอร์คาร์ รถแต่ง JDM และแพ็กเกจ VIP เพิ่มลงตะกร้าได้หลายคัน คำนวณยอดรวมพร้อมส่วนลดก่อนชำระเงิน โอนเงินเข้าบัญชีร้านและแนบสลิปเพื่อให้แอดมินอนุมัติและส่งโค้ด
                 </p>
             </div>
         </div>
@@ -226,7 +226,7 @@
 
                     <button id="checkout-btn" onclick="openPaymentModal()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/30 transition transform active:scale-[0.99] flex items-center justify-center gap-2">
                         <i data-lucide="file-check-2" class="w-5 h-5"></i>
-                        <span>โอนเงิน & แนบสลิปรับโค้ด</span>
+                        <span>โอนเงิน & แนบสลิปรอตรวจ</span>
                     </button>
                 </div>
             </div>
@@ -244,13 +244,13 @@
                     <i data-lucide="sliders" class="w-4 h-4"></i> CARCODES24H CONTROL CENTER • MAX 2 DEVICES
                 </div>
                 <h1 class="text-2xl font-extrabold text-white">ระบบหลังบ้านควบคุมร้านโค้ดรถ 24 ชม.</h1>
-                <p class="text-xs text-gray-400 mt-1">จัดการบัญชีรับเงินของร้าน ตรวจสลิป เติมสต็อกโค้ด ตั้งราคา และจำกัดสิทธิ์แอดมินสูงสุด 2 เครื่อง</p>
+                <p class="text-xs text-gray-400 mt-1">จัดการบัญชีรับเงินของร้าน ตรวจสลิปและอนุมัติส่งโค้ด เติมสต็อกโค้ด ตั้งราคา และจำกัดสิทธิ์แอดมินสูงสุด 2 เครื่อง</p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
                 <div class="bg-gray-900/90 border border-gray-700 px-3.5 py-2 rounded-xl flex items-center gap-2.5">
-                    <span class="text-xs text-gray-300 font-medium">จ่ายโค้ดอัตโนมัติเมื่อสลิปผ่าน:</span>
+                    <span class="text-xs text-gray-300 font-medium">อนุมัติและส่งโค้ดโดยแอดมิน:</span>
                     <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="toggle-auto-car" checked onchange="updateBotSettings()" class="sr-only peer">
+                        <input type="checkbox" id="toggle-auto-car" onchange="updateBotSettings()" class="sr-only peer">
                         <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
                     </label>
                 </div>
@@ -290,10 +290,10 @@
                     <h2 class="text-lg font-bold text-white flex items-center gap-2">
                         <i data-lucide="landmark" class="w-5 h-5 text-emerald-400"></i> ระบบบัญชีรับเงินของร้าน (Receiving Accounts)
                     </h2>
-                    <p class="text-xs text-gray-400 mt-0.5">ตั้งค่าบัญชีธนาคารหรือพร้อมเพย์ของร้านโดยตรง ลูกค้าต้องโอนเงินเข้าบัญชีที่เปิดใช้งานและแนบสลิปก่อนจึงจะได้รับโค้ด</p>
+                    <p class="text-xs text-gray-400 mt-0.5">ตั้งค่าบัญชีธนาคารหรือพร้อมเพย์ของร้านโดยตรง ลูกค้าต้องโอนเงินเข้าบัญชีที่เปิดใช้งานและแนบสลิปให้แอดมินตรวจสอบก่อนส่งโค้ด</p>
                 </div>
                 <div class="bg-gray-900/90 border border-gray-700 px-3.5 py-2 rounded-xl flex items-center gap-2.5">
-                    <span class="text-xs text-gray-300 font-medium">บังคับโอนเข้าบัญชี & แนบสลิปก่อนจ่ายโค้ด:</span>
+                    <span class="text-xs text-gray-300 font-medium">บังคับโอนเข้าบัญชี & แนบสลิปก่อนส่งคำสั่งซื้อ:</span>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="toggle-require-transfer-slip" checked onchange="toggleRequireTransferSlip()" class="sr-only peer">
                         <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
@@ -477,7 +477,7 @@
                 <!-- ส่วนติดตามคำสั่งซื้อ สลิป และการส่งโค้ด -->
                 <div class="bg-roblox-card border border-gray-800 p-5 rounded-2xl">
                     <h2 class="text-base font-bold text-white mb-4 flex items-center gap-2">
-                        <i data-lucide="activity" class="w-5 h-5 text-blue-400"></i> รายการสั่งซื้อ สลิปโอนเงิน และการจ่ายโค้ด
+                        <i data-lucide="activity" class="w-5 h-5 text-blue-400"></i> รายการสั่งซื้อ ตรวจสลิป และอนุมัติส่งโค้ด
                     </h2>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
@@ -486,9 +486,9 @@
                                     <th class="py-2.5 px-2">ออเดอร์</th>
                                     <th class="py-2.5 px-2">ผู้ซื้อ</th>
                                     <th class="py-2.5 px-2">รายการ / ยอด</th>
-                                    <th class="py-2.5 px-2">สลิป</th>
+                                    <th class="py-2.5 px-2">หลักฐานสลิป</th>
                                     <th class="py-2.5 px-2">โค้ดที่จ่าย</th>
-                                    <th class="py-2.5 px-2 text-right">สถานะ</th>
+                                    <th class="py-2.5 px-2 text-right">ดำเนินการ</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-orders-table" class="text-xs divide-y divide-gray-800/60">
@@ -508,7 +508,7 @@
                 <span class="font-bold text-gray-300">CARCODES24H</span>
                 <span>© 2026 ร้านจำหน่ายโค้ดรถ Roblox อัตโนมัติ 24 ชั่วโมง</span>
             </div>
-            <div>ระบบจัดส่งโค้ดรถอัตโนมัติหลังตรวจสอบสลิปโอนเงินเข้าบัญชีร้าน</div>
+            <div>ระบบจัดส่งโค้ดรถหลังแอดมินตรวจสอบสลิปโอนเงินเข้าบัญชีร้าน</div>
         </div>
     </footer>
 
@@ -603,9 +603,9 @@
                 <div class="flex items-center justify-between">
                     <label for="payment-slip-input" class="block text-xs font-bold text-white cursor-pointer">แนบรูปภาพสลิปโอนเงิน <span id="slip-required-star" class="text-red-400">*</span></label>
                     <div class="flex items-center gap-2">
-                        <span class="text-[11px] text-gray-400">รองรับ JPG / PNG / WEBP</span>
+                        <span class="text-[11px] text-gray-400">JPG / PNG / WEBP • สูงสุด 3MB</span>
                         <button type="button" id="clear-slip-btn" onclick="clearAttachedSlip(event)" class="hidden text-[11px] px-2 py-0.5 rounded bg-red-950/70 hover:bg-red-900/70 text-red-300 border border-red-500/30 transition">
-                            เปลี่ยนสลิป
+                            ล้าง / เปลี่ยนสลิป
                         </button>
                     </div>
                 </div>
@@ -617,7 +617,7 @@
                     <div id="slip-upload-placeholder" class="text-center">
                         <i data-lucide="upload-cloud" class="w-8 h-8 text-blue-400 mx-auto mb-1.5"></i>
                         <span class="text-xs font-semibold text-gray-200 block">ลากไฟล์สลิปมาวาง หรือกดปุ่มด้านล่างเพื่อแนบสลิป</span>
-                        <span class="text-[11px] text-gray-500 block mt-0.5">ตรวจสอบชนิดไฟล์ ภาพจริง และบล็อกสลิปซ้ำอัตโนมัติ</span>
+                        <span class="text-[11px] text-gray-500 block mt-0.5">ตรวจสอบชนิดไฟล์ ขนาดไม่เกิน 3MB รูปภาพจริง อัตราส่วนภาพ และบล็อกสลิปซ้ำ</span>
                     </div>
                     <img id="slip-preview-img" src="" alt="Slip Preview" class="hidden max-h-44 rounded-xl object-contain border border-gray-700">
                     <span id="slip-file-name" class="hidden text-[11px] text-emerald-400 font-medium mt-2"></span>
@@ -627,18 +627,18 @@
                             <span>เลือกไฟล์สลิป</span>
                         </button>
                     </div>
-                    <input type="file" id="payment-slip-input" accept="image/jpeg,image/png,image/webp,image/*" onchange="handleSlipUpload(event)" class="sr-only">
+                    <input type="file" id="payment-slip-input" accept="image/jpeg,image/png,image/webp" onchange="handleSlipUpload(event)" class="sr-only">
                 </div>
 
                 <div id="slip-verification-status" class="rounded-xl p-3 text-xs border flex items-start gap-2.5 bg-gray-900 border-gray-800">
                     <i data-lucide="scan-line" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
-                    <span id="slip-verification-text" class="text-gray-300 leading-relaxed">พร้อมรับสลิปโอนเงิน กรุณาเลือกไฟล์สลิปหรือกดยืนยันการโอนเงิน</span>
+                    <span id="slip-verification-text" class="text-gray-300 leading-relaxed">พร้อมรับสลิปโอนเงิน กรุณาแนบสลิปแล้วส่งคำสั่งซื้อให้แอดมินตรวจสอบก่อนส่งโค้ด</span>
                 </div>
             </div>
 
             <button type="button" id="confirm-paid-btn" onclick="verifyAndSubmitSlipPayment()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2">
-                <i data-lucide="shield-check" class="w-4 h-4"></i>
-                <span>ยืนยันสลิปโอนเงิน & รับโค้ดทันที</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>ส่งสลิปและรอแอดมินอนุมัติ</span>
             </button>
         </div>
     </div>
@@ -713,6 +713,7 @@
         const STORAGE_KEY = 'CARCODES24H_STORE_DATA_V3';
         const DEVICE_ID_KEY = 'CARCODES24H_DEVICE_ID_V1';
         const MAX_ADMIN_DEVICES = 2;
+        const MAX_SLIP_SIZE_BYTES = 3 * 1024 * 1024; // สูงสุด 3MB
 
         const DEFAULT_PRODUCTS = [
             {
@@ -759,7 +760,7 @@
                 bankName: 'พร้อมเพย์ (PromptPay)',
                 accountNumber: '089-999-9999',
                 accountHolder: 'บจก. คาร์โค้ดส์ 24 ชั่วโมง (CARCODES24H)',
-                note: 'โอนยอดตรงตามทศนิยมที่ระบุ แล้วแนบสลิปเพื่อรับโค้ดทันที',
+                note: 'โอนยอดตรงตามทศนิยมที่ระบุ แล้วแนบสลิปให้แอดมินตรวจสอบก่อนส่งโค้ด',
                 active: true
             },
             {
@@ -767,7 +768,7 @@
                 bankName: 'กสิกรไทย (KBANK)',
                 accountNumber: '152-8-44109-2',
                 accountHolder: 'CARCODES24H OFFICIAL',
-                note: 'บัญชีรับเงินตรงของร้าน ตรวจสอบสลิปอัตโนมัติ 24 ชม.',
+                note: 'บัญชีรับเงินตรงของร้าน แนบสลิปแล้วรอแอดมินอนุมัติส่งโค้ด',
                 active: true
             }
         ];
@@ -832,6 +833,20 @@
             ? saved.authorizedAdminDevices.slice(0, MAX_ADMIN_DEVICES)
             : [];
 
+        function normalizeOrders(rawOrders) {
+            if (!Array.isArray(rawOrders)) return [];
+            return rawOrders.map(o => ({
+                ...o,
+                deliveredCodes: Array.isArray(o.deliveredCodes)
+                    ? o.deliveredCodes
+                    : (o.deliveredCode ? [o.deliveredCode] : []),
+                slipImage: o.slipImage || o.slipData || null,
+                slipData: o.slipImage || o.slipData || null,
+                slipFileName: o.slipFileName || o.slipName || 'ไม่ระบุไฟล์สลิป',
+                slipName: o.slipFileName || o.slipName || 'ไม่ระบุไฟล์สลิป'
+            }));
+        }
+
         let state = {
             currentView: 'store',
             isAdminAuthenticated: false,
@@ -842,9 +857,9 @@
             cart: Array.isArray(saved?.cart) ? saved.cart : [],
             discount: 0,
             carBuyerName: '',
-            autoDelivery: saved?.autoDelivery !== undefined ? saved.autoDelivery : true,
+            autoDelivery: false, // ห้ามส่งโค้ดหรือเปลี่ยนเป็นจัดส่งสำเร็จอัตโนมัติตอนลูกค้าแนบรูป ต้องรอแอดมินอนุมัติก่อน
             editingAccountId: null,
-            orders: saved?.orders || [
+            orders: saved?.orders ? normalizeOrders(saved.orders) : [
                 {
                     id: 'ORD-9012',
                     customer: 'SpeedRacer99',
@@ -853,7 +868,9 @@
                     price: 129,
                     status: 'จัดส่งสำเร็จ',
                     deliveredCodes: ['HYPER-V12-1029-OLD'],
+                    slipImage: null,
                     slipData: null,
+                    slipFileName: 'slip_verified_9012.png',
                     slipName: 'slip_verified_9012.png',
                     slipHash: 'seed_hash_9012',
                     time: 'เมื่อ 12 นาทีที่แล้ว'
@@ -879,6 +896,7 @@
         let uploadedSlipFileName = '';
         let uploadedSlipHash = null;
         let uploadedSlipVerified = false;
+        let uploadedSlipWarning = '';
         let currentCheckoutAmount = '0.00';
 
         function persistData() {
@@ -888,7 +906,7 @@
                     receivingAccounts,
                     cart: state.cart,
                     orders: state.orders,
-                    autoDelivery: state.autoDelivery,
+                    autoDelivery: false,
                     requireTransferAndSlip: state.requireTransferAndSlip,
                     selectedReceivingAccountId: state.selectedReceivingAccountId,
                     adminPassword: state.adminPassword,
@@ -904,7 +922,7 @@
         // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-            document.getElementById('toggle-auto-car').checked = state.autoDelivery;
+            document.getElementById('toggle-auto-car').checked = false;
             document.getElementById('toggle-require-transfer-slip').checked = state.requireTransferAndSlip;
             document.getElementById('admin-password-input').value = state.adminPassword;
             document.getElementById('current-device-id-label').textContent = currentDeviceId;
@@ -1062,11 +1080,8 @@
 
         function updateBotStatusBadge() {
             const badge = document.getElementById('bot-status-badge');
-            if (state.autoDelivery) {
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span class="text-xs font-medium text-emerald-400">ระบบจ่ายโค้ด: อัตโนมัติ 24 ชม.</span>`;
-            } else {
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="text-xs font-medium text-amber-400">ระบบจ่ายโค้ด: ตรวจสลิปก่อนส่ง</span>`;
-            }
+            if (!badge) return;
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span class="text-xs font-medium text-amber-400">ระบบจ่ายโค้ด: แอดมินตรวจสลิปก่อนส่ง</span>`;
         }
 
         // ==========================================
@@ -1108,7 +1123,7 @@
                         </div>
                         <div class="p-4 pb-2">
                             <h3 class="font-bold text-white text-sm sm:text-base line-clamp-1">${car.name}</h3>
-                            <p class="text-xs text-gray-400 mt-1 line-clamp-2">${car.desc || 'รับรหัสโค้ดรถอัตโนมัติทันทีหลังชำระเงินและแนบสลิป'}</p>
+                            <p class="text-xs text-gray-400 mt-1 line-clamp-2">${car.desc || 'แนบสลิปเพื่อให้แอดมินตรวจสอบและส่งโค้ดรถ'}</p>
                         </div>
                     </div>
                     <div class="px-4 pb-4 pt-3 flex items-center justify-between gap-2 border-t border-gray-800/60 mt-2" onclick="event.stopPropagation()">
@@ -1395,10 +1410,10 @@
             const reqStar = document.getElementById('slip-required-star');
             if (state.requireTransferAndSlip) {
                 reqStar.classList.remove('hidden');
-                setSlipStatus('ต้องโอนเงินเข้าบัญชีของร้านและแนบรูปภาพสลิปที่ถูกต้องก่อนจึงจะปลดล็อกรับโค้ดได้', 'info');
+                setSlipStatus('ต้องโอนเงินเข้าบัญชีร้านและแนบรูปภาพสลิป (JPG/PNG/WEBP ไม่เกิน 3MB) เพื่อส่งคำสั่งซื้อให้แอดมินตรวจสอบและอนุมัติก่อนรับโค้ด', 'info');
             } else {
                 reqStar.classList.add('hidden');
-                setSlipStatus('คุณสามารถแนบสลิปเพื่อช่วยตรวจสอบยอดโอน หรือกดยืนยันการโอนเงินได้ทันที', 'info');
+                setSlipStatus('คุณสามารถแนบสลิปเพื่อส่งคำสั่งซื้อให้แอดมินตรวจสอบและอนุมัติส่งโค้ดได้ทันที', 'info');
             }
 
             document.getElementById('payment-modal').classList.remove('hidden');
@@ -1411,9 +1426,7 @@
             if (!btn) return;
             btn.disabled = false;
             btn.classList.remove('opacity-60', 'cursor-not-allowed');
-            btn.innerHTML = state.requireTransferAndSlip
-                ? `<i data-lucide="shield-check" class="w-4 h-4"></i> <span>ตรวจสอบสลิปโอนเงิน & รับโค้ดทันที</span>`
-                : `<i data-lucide="check-circle" class="w-4 h-4"></i> <span>ยืนยันการโอนเงิน & รับโค้ดทันที</span>`;
+            btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> <span>ส่งสลิปและรอแอดมินอนุมัติ</span>`;
             lucide.createIcons();
         }
 
@@ -1425,6 +1438,7 @@
             textEl.textContent = message;
             const styles = {
                 success: 'rounded-xl p-3 text-xs border flex items-start gap-2.5 bg-emerald-950/50 border-emerald-500/40 text-emerald-200',
+                warning: 'rounded-xl p-3 text-xs border flex items-start gap-2.5 bg-amber-950/50 border-amber-500/40 text-amber-200',
                 error: 'rounded-xl p-3 text-xs border flex items-start gap-2.5 bg-red-950/50 border-red-500/40 text-red-200',
                 info: 'rounded-xl p-3 text-xs border flex items-start gap-2.5 bg-gray-900 border-gray-800 text-gray-300'
             };
@@ -1449,7 +1463,8 @@
             }
             resetSlipPreviewUI();
             resetPaymentButtonState();
-            setSlipStatus('ล้างสลิปเดิมแล้ว กรุณาเลือกไฟล์สลิปใหม่', 'info');
+            setSlipStatus('ล้างไฟล์สลิปเรียบร้อยแล้ว กรุณาเลือกรูปภาพสลิปใหม่ (JPG/PNG/WEBP ไม่เกิน 3MB)', 'info');
+            showToast('ล้างค่าไฟล์สลิปแล้ว', 'info');
         }
 
         function handleSlipDragOver(event) {
@@ -1512,6 +1527,7 @@
             uploadedSlipFileName = '';
             uploadedSlipHash = null;
             uploadedSlipVerified = false;
+            uploadedSlipWarning = '';
             const input = document.getElementById('payment-slip-input');
             if (input) input.value = '';
             const preview = document.getElementById('slip-preview-img');
@@ -1530,7 +1546,7 @@
             if (clearBtn) clearBtn.classList.add('hidden');
         }
 
-        // สร้างแฮช SHA-256 ของไฟล์สลิปเพื่อบล็อกการส่งสลิปซ้ำ (รองรับ fallback หาก crypto.subtle ไม่พร้อมใช้งาน)
+        // สร้างแฮช SHA-256 ของไฟล์สลิปเพื่อบล็อกการส่งสลิปซ้ำ
         async function computeSlipSha256(file) {
             try {
                 const buffer = await file.arrayBuffer();
@@ -1551,16 +1567,26 @@
             }
         }
 
-        // ตรวจสอบชนิดไฟล์และขนาดภาพสลิป
+        // ตรวจสอบขนาดขั้นต่ำและอัตราส่วนภาพสลิปเบื้องต้น (ให้แอดมินตัดสินใจขั้นสุดท้ายได้)
         function validateImageDimensions(dataUrl) {
             return new Promise((resolve) => {
                 const img = new Image();
                 img.onload = function () {
-                    const valid = img.width >= 40 && img.height >= 40;
-                    resolve({ valid, width: img.width, height: img.height });
+                    const minOk = img.width >= 150 && img.height >= 150;
+                    const ratio = img.width / (img.height || 1);
+                    const isUnusuallyWide = ratio > 1.85;
+                    const warning = isUnusuallyWide
+                        ? `ข้อสังเกตอัตราส่วนภาพ (${img.width}x${img.height}px • กว้างกว่าสูงผิดปกติจากสลิปทั่วไป) — แอดมินจะเป็นผู้ตรวจและตัดสินใจขั้นสุดท้าย`
+                        : '';
+                    resolve({
+                        valid: minOk,
+                        width: img.width,
+                        height: img.height,
+                        warning
+                    });
                 };
                 img.onerror = function () {
-                    resolve({ valid: false, width: 0, height: 0 });
+                    resolve({ valid: false, width: 0, height: 0, warning: '' });
                 };
                 img.src = dataUrl;
             });
@@ -1578,22 +1604,22 @@
         async function processSlipFile(file) {
             if (!file) return;
 
-            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
             const allowedExts = ['.jpg', '.jpeg', '.png', '.webp'];
+            const mimeType = (file.type || '').toLowerCase();
             const lowerName = (file.name || '').toLowerCase();
             const hasValidExt = allowedExts.some(ext => lowerName.endsWith(ext));
-            const isImageMime = typeof file.type === 'string' && file.type.startsWith('image/');
 
-            if ((!allowedTypes.includes((file.type || '').toLowerCase()) && !isImageMime) || (!hasValidExt && !isImageMime)) {
+            if (!allowedTypes.includes(mimeType) || !hasValidExt) {
                 resetSlipPreviewUI();
                 resetPaymentButtonState();
-                const msg = 'ปฏิเสธไฟล์: รองรับเฉพาะรูปภาพสลิป (.JPG, .JPEG, .PNG, .WEBP) เท่านั้น';
+                const msg = 'ปฏิเสธไฟล์: รองรับเฉพาะไฟล์รูปภาพ JPG, PNG หรือ WEBP เท่านั้นและล้างค่าไฟล์แล้ว';
                 setSlipStatus(msg, 'error');
                 showToast(msg, 'error');
                 return;
             }
 
-            if (file.size < 512) {
+            if (file.size <= 0 || file.size < 512) {
                 resetSlipPreviewUI();
                 resetPaymentButtonState();
                 const msg = 'ปฏิเสธไฟล์: ขนาดไฟล์เล็กผิดปกติ ไม่ใช่ภาพสลิปที่สมบูรณ์';
@@ -1602,16 +1628,16 @@
                 return;
             }
 
-            if (file.size > 6 * 1024 * 1024) {
+            if (file.size > MAX_SLIP_SIZE_BYTES) {
                 resetSlipPreviewUI();
                 resetPaymentButtonState();
-                const msg = 'ขนาดไฟล์สลิปเกิน 6MB กรุณาเลือกรูปที่ขนาดเล็กลง';
+                const msg = 'ปฏิเสธไฟล์: ขนาดไฟล์สลิปเกิน 3MB กรุณาเลือกไฟล์ใหม่ (ล้างค่าไฟล์แล้ว)';
                 setSlipStatus(msg, 'error');
                 showToast(msg, 'error');
                 return;
             }
 
-            setSlipStatus('กำลังตรวจสอบไฟล์สลิป...', 'info');
+            setSlipStatus('กำลังอ่านและตรวจสอบรูปภาพสลิป...', 'info');
 
             try {
                 const slipHash = await computeSlipSha256(file);
@@ -1626,11 +1652,20 @@
                 }
 
                 const base64 = await readFileAsDataUrl(file);
+                if (!base64.startsWith('data:image/')) {
+                    resetSlipPreviewUI();
+                    resetPaymentButtonState();
+                    const msg = 'ปฏิเสธไฟล์: ไฟล์ที่เลือกไม่ใช่รูปภาพที่ถูกต้อง';
+                    setSlipStatus(msg, 'error');
+                    showToast(msg, 'error');
+                    return;
+                }
+
                 const dimCheck = await validateImageDimensions(base64);
                 if (!dimCheck.valid) {
                     resetSlipPreviewUI();
                     resetPaymentButtonState();
-                    const msg = 'ปฏิเสธไฟล์: ไม่สามารถยืนยันขนาดหรือโครงสร้างภาพสลิปได้';
+                    const msg = 'ปฏิเสธไฟล์: ภาพสลิปเล็กเกินไปหรือไม่สามารถยืนยันว่าเป็นภาพจริงได้ (ขั้นต่ำ 150x150px)';
                     setSlipStatus(msg, 'error');
                     showToast(msg, 'error');
                     return;
@@ -1640,6 +1675,7 @@
                 uploadedSlipFileName = file.name || 'slip-image.jpg';
                 uploadedSlipHash = slipHash;
                 uploadedSlipVerified = true;
+                uploadedSlipWarning = dimCheck.warning || '';
 
                 document.getElementById('slip-upload-placeholder').classList.add('hidden');
                 const preview = document.getElementById('slip-preview-img');
@@ -1654,8 +1690,13 @@
                 if (clearBtn) clearBtn.classList.remove('hidden');
 
                 resetPaymentButtonState();
-                setSlipStatus(`ตรวจสอบสลิปผ่าน: พร้อมกด "ยืนยันสลิปโอนเงิน & รับโค้ดทันที" สำหรับยอด ฿${currentCheckoutAmount}`, 'success');
-                showToast('แนบและตรวจสอบไฟล์สลิปเรียบร้อยแล้ว', 'success');
+                if (uploadedSlipWarning) {
+                    setSlipStatus(`${uploadedSlipWarning} — กด "ส่งสลิปและรอแอดมินอนุมัติ" เพื่อส่งคำสั่งซื้อ`, 'warning');
+                    showToast('แนบสลิปแล้ว (พบอัตราส่วนภาพกว้างผิดปกติ ให้แอดมินตรวจอีกครั้ง)', 'info');
+                } else {
+                    setSlipStatus(`ตรวจสอบไฟล์สลิปเบื้องต้นผ่าน: พร้อมกด "ส่งสลิปและรอแอดมินอนุมัติ" สำหรับยอด ฿${currentCheckoutAmount}`, 'success');
+                    showToast('แนบและตรวจสอบไฟล์สลิปเรียบร้อยแล้ว', 'success');
+                }
             } catch (err) {
                 resetSlipPreviewUI();
                 resetPaymentButtonState();
@@ -1674,20 +1715,18 @@
             const btn = document.getElementById('confirm-paid-btn');
             if (btn && btn.disabled) return;
 
-            // หากผู้ใช้เลือกไฟล์ไว้ใน input แต่ยังไม่ผ่านการประมวลผล ให้ประมวลผลก่อน
             const inputEl = document.getElementById('payment-slip-input');
             if (!uploadedSlipVerified && inputEl && inputEl.files && inputEl.files[0]) {
                 await processSlipFile(inputEl.files[0]);
             }
 
             if (state.requireTransferAndSlip && (!uploadedSlipVerified || !uploadedSlipBase64 || !uploadedSlipHash)) {
-                const msg = 'กรุณาโอนเงินเข้าบัญชีร้านและกด "เลือกไฟล์สลิป" แนบรูปภาพสลิปที่ถูกต้องก่อนกดยืนยัน';
+                const msg = 'กรุณาโอนเงินเข้าบัญชีร้านและกด "เลือกไฟล์สลิป" แนบรูปภาพสลิปที่ถูกต้องก่อนส่งคำสั่งซื้อ';
                 setSlipStatus(msg, 'error');
                 showToast(msg, 'error');
                 return;
             }
 
-            // ตรวจสลิปซ้ำอีกครั้งก่อนบันทึก
             if (uploadedSlipHash && state.orders.some(o => o.slipHash === uploadedSlipHash)) {
                 resetSlipPreviewUI();
                 resetPaymentButtonState();
@@ -1700,12 +1739,12 @@
             if (btn) {
                 btn.disabled = true;
                 btn.classList.add('opacity-60', 'cursor-not-allowed');
-                btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> <span>กำลังตรวจสอบสลิปและจัดส่งโค้ด...</span>`;
+                btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> <span>กำลังส่งสลิปเข้าคิวรอแอดมินตรวจสอบ...</span>`;
                 lucide.createIcons();
             }
 
             try {
-                await new Promise(resolve => setTimeout(resolve, 650));
+                await new Promise(resolve => setTimeout(resolve, 450));
 
                 const { detailedItems, netTotal } = getCartBreakdown();
                 if (detailedItems.length === 0) {
@@ -1721,31 +1760,22 @@
 
                 const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
                 const itemsSummary = detailedItems.map(d => `${d.car.name} x${d.qty}`).join(', ');
-                const assignedCodes = [];
 
-                const canAutoRelease = state.autoDelivery && (!state.requireTransferAndSlip || uploadedSlipVerified);
-                if (canAutoRelease) {
-                    detailedItems.forEach(({ car, qty }) => {
-                        for (let i = 0; i < qty; i++) {
-                            if (car.codes.length > 0) {
-                                assignedCodes.push(car.codes.shift());
-                            }
-                        }
-                    });
-                }
-
-                const isFulfilled = canAutoRelease && assignedCodes.length > 0;
-
+                // ห้ามส่งโค้ดหรือเปลี่ยนสถานะเป็น 'จัดส่งสำเร็จ' อัตโนมัติตอนลูกค้าแนบรูป
+                // ให้สถานะเป็น 'รอแอดมินตรวจสลิป' และรอแอดมินกดอนุมัติและส่งโค้ดในหน้าแอดมินเท่านั้น
                 state.orders.unshift({
                     id: orderId,
                     customer: state.carBuyerName,
                     itemsSummary,
                     receivingAccountLabel,
                     price: parseFloat(currentCheckoutAmount) || netTotal,
-                    status: isFulfilled ? 'จัดส่งสำเร็จ' : 'รอแอดมินตรวจสลิป',
-                    deliveredCodes: assignedCodes,
+                    status: 'รอแอดมินตรวจสลิป',
+                    deliveredCodes: [],
+                    slipImage: uploadedSlipBase64,
                     slipData: uploadedSlipBase64,
+                    slipFileName: uploadedSlipFileName || 'ไม่ระบุไฟล์สลิป',
                     slipName: uploadedSlipFileName || 'ไม่ระบุไฟล์สลิป',
+                    slipWarning: uploadedSlipWarning || '',
                     slipHash: uploadedSlipHash,
                     time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.'
                 });
@@ -1768,15 +1798,11 @@
                 badge.textContent = state.orders.length;
                 badge.classList.remove('hidden');
 
-                if (isFulfilled) {
-                    showToast(`สลิปผ่าน! ระบบจ่ายโค้ดรถให้คุณแล้ว ${assignedCodes.length} โค้ด`, 'success');
-                } else {
-                    showToast('บันทึกสลิปเรียบร้อย! รอแอดมินตรวจสอบสลิปและส่งโค้ด', 'info');
-                }
+                showToast('ส่งสลิปเรียบร้อย! สถานะรอแอดมินตรวจสอบและอนุมัติส่งโค้ด', 'info');
                 openHistoryModal();
             } catch (err) {
                 resetPaymentButtonState();
-                showToast('เกิดข้อผิดพลาดระหว่างยืนยันการโอนเงิน กรุณาลองใหม่อีกครั้ง', 'error');
+                showToast('เกิดข้อผิดพลาดระหว่างส่งสลิป กรุณาลองใหม่อีกครั้ง', 'error');
             }
         }
 
@@ -1807,9 +1833,17 @@
             } else {
                 state.orders.forEach(order => {
                     const isDone = order.status === 'จัดส่งสำเร็จ';
+                    const isRejected = order.status === 'ปฏิเสธ / ยกเลิก';
                     const codesArr = Array.isArray(order.deliveredCodes)
                         ? order.deliveredCodes
                         : (order.deliveredCode ? [order.deliveredCode] : []);
+                    const slipSrc = order.slipImage || order.slipData;
+
+                    const badgeClass = isDone
+                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                        : (isRejected
+                            ? 'bg-red-500/10 text-red-400 border border-red-500/20'
+                            : 'bg-amber-500/10 text-amber-400 border border-amber-500/20');
 
                     const item = document.createElement('div');
                     item.className = 'bg-gray-900 border border-gray-800 rounded-xl p-4 space-y-2.5';
@@ -1823,7 +1857,9 @@
                                 </button>
                             </div>
                         `).join('')
-                        : `<div class="text-xs text-amber-300/90 bg-amber-950/30 border border-amber-500/20 rounded-lg p-2.5">กำลังรอแอดมินตรวจสอบสลิปโอนเงินและจัดส่งโค้ด</div>`;
+                        : `<div class="text-xs ${isRejected ? 'text-red-300 bg-red-950/30 border-red-500/20' : 'text-amber-300/90 bg-amber-950/30 border-amber-500/20'} border rounded-lg p-2.5">
+                            ${isRejected ? 'ออเดอร์ถูกปฏิเสธหรือยกเลิกโดยแอดมิน (สลิปไม่ถูกต้องหรือยอดไม่ตรง)' : 'รอแอดมินตรวจสอบสลิปและกดอนุมัติส่งโค้ด'}
+                        </div>`;
 
                     item.innerHTML = `
                         <div class="flex items-start justify-between gap-2">
@@ -1833,7 +1869,7 @@
                                 <div class="text-xs text-blue-400">ผู้รับ: ${order.customer} • ยอด ฿${Number(order.price).toFixed(2)}</div>
                                 ${order.receivingAccountLabel ? `<div class="text-[11px] text-gray-400 mt-0.5">บัญชีรับเงิน: ${order.receivingAccountLabel}</div>` : ''}
                             </div>
-                            <span class="px-2.5 py-1 rounded-full shrink-0 ${isDone ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'} text-xs font-semibold">
+                            <span class="px-2.5 py-1 rounded-full shrink-0 ${badgeClass} text-xs font-semibold">
                                 ${order.status}
                             </span>
                         </div>
@@ -1841,7 +1877,7 @@
                         <div class="pt-2 border-t border-gray-800 space-y-1.5">
                             <div class="flex items-center justify-between">
                                 <span class="text-[10px] text-gray-400">รหัสโค้ดรถของคุณ (${codesArr.length} โค้ด):</span>
-                                ${order.slipData ? `<button onclick="openSlipModal('${order.id}')" class="text-[11px] text-purple-300 hover:text-purple-200 underline flex items-center gap-1"><i data-lucide="image" class="w-3 h-3"></i> ดูสลิปที่แนบ</button>` : ''}
+                                ${slipSrc ? `<button onclick="openSlipModal('${order.id}')" class="text-[11px] text-purple-300 hover:text-purple-200 underline flex items-center gap-1"><i data-lucide="image" class="w-3 h-3"></i> ดูสลิปที่แนบ</button>` : ''}
                             </div>
                             <div class="space-y-1.5">${codesHtml}</div>
                         </div>
@@ -1859,12 +1895,13 @@
 
         function openSlipModal(orderId) {
             const order = state.orders.find(o => o.id === orderId);
-            if (!order || !order.slipData) {
+            const slipSrc = order?.slipImage || order?.slipData;
+            if (!order || !slipSrc) {
                 showToast('ไม่พบภาพสลิปสำหรับออเดอร์นี้', 'error');
                 return;
             }
-            document.getElementById('slip-modal-img').src = order.slipData;
-            document.getElementById('slip-modal-meta').textContent = `ออเดอร์ #${order.id} • ผู้ซื้อ ${order.customer} • ยอด ฿${Number(order.price).toFixed(2)}`;
+            document.getElementById('slip-modal-img').src = slipSrc;
+            document.getElementById('slip-modal-meta').textContent = `ออเดอร์ #${order.id} • ผู้ซื้อ ${order.customer} • ไฟล์: ${order.slipFileName || order.slipName || '-'} • ยอด ฿${Number(order.price).toFixed(2)}`;
             document.getElementById('slip-view-modal').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -1910,7 +1947,8 @@
         // ADMIN PANEL: RECEIVING ACCOUNTS, DEVICES, STOCK & ORDERS
         // ==========================================
         function renderAdminDashboard() {
-            const totalRevenue = state.orders.reduce((sum, o) => sum + (Number(o.price) || 0), 0);
+            const approvedOrders = state.orders.filter(o => o.status === 'จัดส่งสำเร็จ');
+            const totalRevenue = approvedOrders.reduce((sum, o) => sum + (Number(o.price) || 0), 0);
             const totalStock = carProducts.reduce((sum, c) => sum + c.codes.length, 0);
 
             document.getElementById('stat-revenue').textContent = `฿${totalRevenue.toLocaleString()}`;
@@ -1966,28 +2004,56 @@
             tbody.innerHTML = '';
             state.orders.forEach((o, index) => {
                 const isDone = o.status === 'จัดส่งสำเร็จ';
+                const isRejected = o.status === 'ปฏิเสธ / ยกเลิก';
                 const codesArr = Array.isArray(o.deliveredCodes)
                     ? o.deliveredCodes
                     : (o.deliveredCode ? [o.deliveredCode] : []);
+                const slipSrc = o.slipImage || o.slipData;
+
+                const slipCellHtml = slipSrc
+                    ? `
+                        <div class="flex items-center gap-2">
+                            <img src="${slipSrc}" onclick="openSlipModal('${o.id}')" alt="สลิป #${o.id}" class="w-11 h-14 rounded-lg object-cover border border-purple-500/40 cursor-pointer hover:scale-105 transition shrink-0" title="คลิกเพื่อขยายดูสลิปเต็มจอ">
+                            <div class="min-w-0">
+                                <button type="button" onclick="openSlipModal('${o.id}')" class="px-2 py-1 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 text-purple-300 text-[11px] font-semibold flex items-center gap-1 transition">
+                                    <i data-lucide="maximize-2" class="w-3 h-3"></i> ขยายดูสลิป
+                                </button>
+                                <div class="text-[10px] text-gray-400 truncate max-w-[110px] mt-0.5">${o.slipFileName || o.slipName || ''}</div>
+                                ${o.slipWarning ? `<div class="text-[10px] text-amber-300 leading-tight mt-0.5">สัดส่วนกว้างผิดปกติ</div>` : ''}
+                            </div>
+                        </div>
+                    `
+                    : `<span class="text-[11px] text-gray-500">${o.slipFileName || o.slipName || '-'}</span>`;
+
+                let actionCellHtml = '';
+                if (isDone) {
+                    actionCellHtml = `<span class="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-medium">จัดส่งสำเร็จ</span>`;
+                } else if (isRejected) {
+                    actionCellHtml = `<span class="px-2 py-1 rounded-md bg-red-500/10 text-red-400 font-medium">ปฏิเสธ / ยกเลิก</span>`;
+                } else {
+                    actionCellHtml = `
+                        <div class="flex flex-col sm:flex-row items-end sm:items-center justify-end gap-1.5">
+                            <button type="button" onclick="adminManualFulfill(${index})" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black font-bold transition whitespace-nowrap">
+                                อนุมัติและส่งโค้ด
+                            </button>
+                            <button type="button" onclick="adminRejectOrder(${index})" class="px-2.5 py-1.5 rounded-lg bg-red-600/25 hover:bg-red-600/45 border border-red-500/40 text-red-300 font-semibold transition whitespace-nowrap">
+                                ปฏิเสธ / ยกเลิก
+                            </button>
+                        </div>
+                    `;
+                }
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td class="py-3 px-2 font-mono text-gray-300">#${o.id}<span class="block text-[10px] text-gray-500">${o.time}</span></td>
                     <td class="py-3 px-2 font-semibold text-white">${o.customer}</td>
-                    <td class="py-3 px-2 text-gray-300 max-w-[180px] truncate" title="${o.itemsSummary}">${o.itemsSummary} <span class="text-emerald-400 font-bold">(฿${Number(o.price).toFixed(2)})</span></td>
-                    <td class="py-3 px-2">
-                        ${o.slipData
-                            ? `<button onclick="openSlipModal('${o.id}')" class="px-2 py-1 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 text-purple-300 text-[11px] font-semibold flex items-center gap-1 transition"><i data-lucide="image" class="w-3 h-3"></i> ดูสลิป</button>`
-                            : `<span class="text-[11px] text-gray-500">${o.slipName || '-'}</span>`
-                        }
+                    <td class="py-3 px-2 text-gray-300 max-w-[180px]" title="${o.itemsSummary}">
+                        <div class="truncate">${o.itemsSummary}</div>
+                        <div class="text-emerald-400 font-bold">฿${Number(o.price).toFixed(2)}</div>
                     </td>
+                    <td class="py-3 px-2">${slipCellHtml}</td>
                     <td class="py-3 px-2 font-mono text-emerald-400 text-[11px]">${codesArr.length > 0 ? codesArr.join(', ') : '-'}</td>
-                    <td class="py-3 px-2 text-right">
-                        ${isDone
-                            ? `<span class="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-medium">ส่งโค้ดสำเร็จ</span>`
-                            : `<button onclick="adminManualFulfill(${index})" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-black font-bold transition">อนุมัติ & ส่งโค้ด</button>`
-                        }
-                    </td>
+                    <td class="py-3 px-2 text-right">${actionCellHtml}</td>
                 `;
                 tbody.appendChild(tr);
             });
@@ -2130,7 +2196,7 @@
             persistData();
             showToast(
                 state.requireTransferAndSlip
-                    ? 'เปิดโหมดบังคับโอนเงินเข้าบัญชีร้านและแนบสลิปก่อนรับโค้ด'
+                    ? 'เปิดโหมดบังคับโอนเงินเข้าบัญชีร้านและแนบสลิปก่อนส่งคำสั่งซื้อ'
                     : 'ปิดโหมดบังคับแนบสลิปชั่วคราวแล้ว',
                 'info'
             );
@@ -2185,10 +2251,12 @@
         }
 
         function updateBotSettings() {
-            state.autoDelivery = document.getElementById('toggle-auto-car').checked;
+            const toggleEl = document.getElementById('toggle-auto-car');
+            state.autoDelivery = false;
+            if (toggleEl) toggleEl.checked = false;
             updateBotStatusBadge();
             persistData();
-            showToast(state.autoDelivery ? 'เปิดระบบจ่ายโค้ดอัตโนมัติเมื่อสลิปผ่านแล้ว' : 'สลับเป็นโหมดรอแอดมินตรวจสลิปก่อนจ่ายโค้ดแล้ว', 'success');
+            showToast('ระบบบังคับให้แอดมินตรวจสอบสลิปและกด "อนุมัติและส่งโค้ด" ก่อนจัดส่งโค้ดเสมอ', 'info');
         }
 
         function handleNewCarImageUpload(event) {
@@ -2225,7 +2293,7 @@
             state.orders = [];
             state.adminPassword = '1234';
             state.requireTransferAndSlip = true;
-            state.autoDelivery = true;
+            state.autoDelivery = false;
             authorizedAdminDevices = [{
                 deviceId: currentDeviceId,
                 label: getDeviceLabel(),
@@ -2234,7 +2302,7 @@
             }];
 
             document.getElementById('admin-password-input').value = state.adminPassword;
-            document.getElementById('toggle-auto-car').checked = state.autoDelivery;
+            document.getElementById('toggle-auto-car').checked = false;
             document.getElementById('toggle-require-transfer-slip').checked = state.requireTransferAndSlip;
             cancelEditReceivingAccount();
 
@@ -2251,7 +2319,7 @@
             const price = parseFloat(document.getElementById('new-car-price').value);
             const badge = document.getElementById('new-car-badge').value.trim() || 'พร้อมส่ง';
             const image = document.getElementById('new-car-image').value.trim() || DEFAULT_CAR_IMG;
-            const desc = document.getElementById('new-car-desc').value.trim() || 'รับรหัสโค้ดรถอัตโนมัติทันทีหลังชำระเงินและแนบสลิป';
+            const desc = document.getElementById('new-car-desc').value.trim() || 'แนบสลิปเพื่อให้แอดมินตรวจสอบและส่งโค้ดรถ';
             const rawCodes = document.getElementById('new-car-codes').value.trim();
 
             if (!name || isNaN(price) || price <= 0) {
@@ -2385,6 +2453,18 @@
             renderCarCodes();
             updateCartAndSummary();
             showToast(`อนุมัติสลิปและส่งโค้ดออเดอร์ #${order.id} เรียบร้อยแล้ว`, 'success');
+        }
+
+        function adminRejectOrder(orderIndex) {
+            const order = state.orders[orderIndex];
+            if (!order) return;
+
+            order.status = 'ปฏิเสธ / ยกเลิก';
+            order.deliveredCodes = [];
+            persistData();
+            renderAdminDashboard();
+            updateCartAndSummary();
+            showToast(`ปฏิเสธ / ยกเลิกออเดอร์ #${order.id} เรียบร้อยแล้ว`, 'info');
         }
     </script>
 </body>
