@@ -474,11 +474,36 @@
                     </div>
                 </div>
 
-                <!-- ส่วนติดตามคำสั่งซื้อ สลิป และการส่งโค้ด -->
-                <div class="bg-roblox-card border border-gray-800 p-5 rounded-2xl">
-                    <h2 class="text-base font-bold text-white mb-4 flex items-center gap-2">
-                        <i data-lucide="activity" class="w-5 h-5 text-blue-400"></i> รายการสั่งซื้อ ตรวจสลิป และอนุมัติส่งโค้ด
-                    </h2>
+                <!-- ส่วนติดตามคำสั่งซื้อ เช็คออเดอร์ ตรวจสลิป และอนุมัติส่งโค้ด -->
+                <div class="bg-roblox-card border border-blue-500/30 p-5 rounded-2xl space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base font-bold text-white flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-blue-400"></i> ระบบเช็คออเดอร์ ตรวจสลิป และอนุมัติส่งโค้ด
+                            </h2>
+                            <p class="text-[11px] text-gray-400 mt-0.5">กดปุ่ม "เช็คออเดอร์ / อนุมัติ" เพื่อตรวจสลิป เช็คสต็อก และเลือกโค้ดส่งให้ลูกค้า</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="pending-orders-badge" class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+                                รอตรวจสอบ 0 รายการ
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- แถบตัวกรองสถานะ + ช่องค้นหาออเดอร์ -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-gray-900/80 p-3 rounded-xl border border-gray-800">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                            <button type="button" onclick="setAdminOrderFilter('all')" id="filter-tab-all" class="px-3 py-1.5 rounded-lg font-semibold bg-blue-600 text-white transition">ทั้งหมด</button>
+                            <button type="button" onclick="setAdminOrderFilter('pending')" id="filter-tab-pending" class="px-3 py-1.5 rounded-lg font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700 transition">รอตรวจสลิป</button>
+                            <button type="button" onclick="setAdminOrderFilter('approved')" id="filter-tab-approved" class="px-3 py-1.5 rounded-lg font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700 transition">อนุมัติแล้ว</button>
+                            <button type="button" onclick="setAdminOrderFilter('rejected')" id="filter-tab-rejected" class="px-3 py-1.5 rounded-lg font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700 transition">ปฏิเสธ/ยกเลิก</button>
+                        </div>
+                        <div class="relative w-full sm:w-56">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="admin-order-search" oninput="renderAdminDashboard()" placeholder="ค้นหา #ORD / ชื่อลูกค้า..." class="w-full bg-gray-950 border border-gray-700 focus:border-blue-500 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white outline-none">
+                        </div>
+                    </div>
+
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
@@ -487,8 +512,8 @@
                                     <th class="py-2.5 px-2">ผู้ซื้อ</th>
                                     <th class="py-2.5 px-2">รายการ / ยอด</th>
                                     <th class="py-2.5 px-2">หลักฐานสลิป</th>
-                                    <th class="py-2.5 px-2">โค้ดที่จ่าย</th>
-                                    <th class="py-2.5 px-2 text-right">ดำเนินการ</th>
+                                    <th class="py-2.5 px-2">สถานะ / โค้ดที่จ่าย</th>
+                                    <th class="py-2.5 px-2 text-right">เช็คออเดอร์ & อนุมัติ</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-orders-table" class="text-xs divide-y divide-gray-800/60">
@@ -603,7 +628,7 @@
                 <div class="flex items-center justify-between">
                     <label for="payment-slip-input" class="block text-xs font-bold text-white cursor-pointer">แนบรูปภาพสลิปโอนเงิน <span id="slip-required-star" class="text-red-400">*</span></label>
                     <div class="flex items-center gap-2">
-                        <span class="text-[11px] text-gray-400">JPG / PNG / WEBP • สูงสุด 3MB</span>
+                        <span class="text-[11px] text-gray-400">รองรับทุกไฟล์สลิป • ไม่จำกัดขนาดและนามสกุล</span>
                         <button type="button" id="clear-slip-btn" onclick="clearAttachedSlip(event)" class="hidden text-[11px] px-2 py-0.5 rounded bg-red-950/70 hover:bg-red-900/70 text-red-300 border border-red-500/30 transition">
                             ล้าง / เปลี่ยนสลิป
                         </button>
@@ -617,7 +642,7 @@
                     <div id="slip-upload-placeholder" class="text-center">
                         <i data-lucide="upload-cloud" class="w-8 h-8 text-blue-400 mx-auto mb-1.5"></i>
                         <span class="text-xs font-semibold text-gray-200 block">ลากไฟล์สลิปมาวาง หรือกดปุ่มด้านล่างเพื่อแนบสลิป</span>
-                        <span class="text-[11px] text-gray-500 block mt-0.5">ตรวจสอบชนิดไฟล์ ขนาดไม่เกิน 3MB รูปภาพจริง อัตราส่วนภาพ และบล็อกสลิปซ้ำ</span>
+                        <span class="text-[11px] text-gray-500 block mt-0.5">รองรับทุกประเภทไฟล์และทุกขนาด (บล็อกเฉพาะสลิปซ้ำ)</span>
                     </div>
                     <img id="slip-preview-img" src="" alt="Slip Preview" class="hidden max-h-44 rounded-xl object-contain border border-gray-700">
                     <span id="slip-file-name" class="hidden text-[11px] text-emerald-400 font-medium mt-2"></span>
@@ -627,7 +652,7 @@
                             <span>เลือกไฟล์สลิป</span>
                         </button>
                     </div>
-                    <input type="file" id="payment-slip-input" accept="image/jpeg,image/png,image/webp" onchange="handleSlipUpload(event)" class="sr-only">
+                    <input type="file" id="payment-slip-input" onchange="handleSlipUpload(event)" class="sr-only">
                 </div>
 
                 <div id="slip-verification-status" class="rounded-xl p-3 text-xs border flex items-start gap-2.5 bg-gray-900 border-gray-800">
@@ -702,6 +727,110 @@
         </div>
     </div>
 
+    <!-- ========================================== -->
+    <!-- MODAL 5: เช็คออเดอร์ละเอียด & อนุมัติส่งโค้ด -->
+    <!-- ========================================== -->
+    <div id="order-inspect-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeOrderInspectModal()">
+        <div class="bg-roblox-card border border-blue-500/40 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl relative my-auto space-y-4" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+                <div>
+                    <span class="text-[11px] font-bold text-blue-400 uppercase tracking-wider">ORDER VERIFICATION & CODE DISPATCH</span>
+                    <h3 id="inspect-modal-title" class="text-lg font-extrabold text-white">เช็คออเดอร์ #ORD-0000</h3>
+                </div>
+                <button onclick="closeOrderInspectModal()" class="text-gray-400 hover:text-white p-1">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <!-- ซ้าย: หลักฐานสลิปโอนเงิน -->
+                <div class="md:col-span-5 bg-gray-900/90 border border-gray-800 rounded-xl p-3 flex flex-col items-center justify-between">
+                    <div class="w-full flex items-center justify-between text-xs mb-2">
+                        <span class="font-bold text-purple-300 flex items-center gap-1"><i data-lucide="file-check" class="w-3.5 h-3.5"></i> หลักฐานสลิป</span>
+                        <span id="inspect-slip-filename" class="text-[10px] text-gray-400 truncate max-w-[120px]">-</span>
+                    </div>
+                    <div id="inspect-slip-preview-box" class="w-full flex-grow flex items-center justify-center bg-gray-950 rounded-lg border border-gray-800 p-2 min-h-[210px]">
+                        <img id="inspect-slip-img" src="" alt="Slip" class="hidden max-h-64 rounded-lg object-contain cursor-pointer" onclick="openSlipModalFromInspect()">
+                        <div id="inspect-slip-non-img" class="hidden text-center p-3 space-y-2">
+                            <i data-lucide="file-text" class="w-10 h-10 text-purple-400 mx-auto"></i>
+                            <div id="inspect-slip-non-img-name" class="text-xs text-gray-300 break-all"></div>
+                            <a id="inspect-slip-download-link" href="#" download="slip" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i> เปิด/ดาวน์โหลดสลิป
+                            </a>
+                        </div>
+                        <div id="inspect-slip-empty" class="hidden text-xs text-gray-500">ไม่มีไฟล์สลิปแนบมา</div>
+                    </div>
+                    <button type="button" id="inspect-zoom-slip-btn" onclick="openSlipModalFromInspect()" class="mt-2 w-full py-1.5 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 text-purple-300 text-xs font-semibold flex items-center justify-center gap-1 transition">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> ขยายดูสลิปเต็มจอ
+                    </button>
+                </div>
+
+                <!-- ขวา: รายละเอียดออเดอร์ เช็คยอด & โค้ดที่จะส่ง -->
+                <div class="md:col-span-7 space-y-3 text-xs">
+                    <div class="bg-gray-900/90 border border-gray-800 rounded-xl p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">สถานะปัจจุบัน:</span>
+                            <span id="inspect-status-badge" class="px-2.5 py-0.5 rounded-full font-bold text-xs">-</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">ชื่อในเกมผู้รับโค้ด:</span>
+                            <span id="inspect-customer" class="font-bold text-white text-sm">-</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">เวลาที่สั่งซื้อ:</span>
+                            <span id="inspect-time" class="text-gray-300">-</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-400">บัญชีรับเงินที่โอนเข้า:</span>
+                            <span id="inspect-account" class="text-blue-300 font-medium text-right">-</span>
+                        </div>
+                        <div class="pt-2 border-t border-gray-800">
+                            <span class="text-gray-400 block mb-1">รายการสินค้าที่สั่ง:</span>
+                            <div id="inspect-items" class="font-semibold text-white bg-gray-950 p-2 rounded-lg border border-gray-800">-</div>
+                        </div>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-gray-400">ยอดโอนที่ต้องตรวจสอบ:</span>
+                            <span id="inspect-price" class="text-xl font-extrabold text-emerald-400">฿0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- ส่วนจัดการโค้ดที่จะส่งให้ลูกค้า -->
+                    <div class="bg-gray-900/90 border border-emerald-500/30 rounded-xl p-3.5 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label class="font-bold text-emerald-300 flex items-center gap-1.5">
+                                <i data-lucide="key-round" class="w-4 h-4"></i> โค้ดรถที่จะจัดส่งให้ลูกค้า (บรรทัดละ 1 โค้ด)
+                            </label>
+                            <button type="button" id="inspect-autofill-codes-btn" onclick="autoFillCodesForInspectOrder()" class="px-2 py-1 rounded bg-emerald-600/25 hover:bg-emerald-600/40 text-emerald-300 text-[11px] font-semibold transition">
+                                ดึงจากคลังอัตโนมัติ
+                            </button>
+                        </div>
+                        <textarea id="inspect-codes-textarea" rows="3" placeholder="ระบบจะดึงโค้ดจากสต็อกให้อัตโนมัติ หรือแอดมินพิมพ์/แก้ไขโค้ดเองได้ตรงนี้" class="w-full bg-gray-950 border border-gray-700 focus:border-emerald-500 rounded-lg p-2.5 font-mono text-emerald-300 text-xs outline-none"></textarea>
+                        <div id="inspect-stock-check-hint" class="text-[11px] text-gray-400"></div>
+                    </div>
+
+                    <!-- หมายเหตุแอดมิน / เหตุผลกรณีปฏิเสธ -->
+                    <div>
+                        <label class="block text-gray-300 mb-1">หมายเหตุแอดมิน / เหตุผลกรณีปฏิเสธ (แสดงให้ลูกค้าเห็น)</label>
+                        <input type="text" id="inspect-admin-note" placeholder="เช่น ตรวจสอบสลิปเรียบร้อย / หรือ สลิปยอดเงินไม่ตรง" class="w-full bg-gray-950 border border-gray-700 focus:border-blue-500 rounded-lg px-3 py-2 text-white text-xs outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ปุ่มอนุมัติ / ปฏิเสธ -->
+            <div id="inspect-action-bar" class="pt-3 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-end gap-2.5">
+                <button type="button" onclick="closeOrderInspectModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold transition">
+                    ปิดหน้าต่าง
+                </button>
+                <button type="button" id="inspect-reject-btn" onclick="confirmRejectFromInspect()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-red-600/25 hover:bg-red-600/45 border border-red-500/40 text-red-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="x-circle" class="w-4 h-4"></i> ปฏิเสธ / ยกเลิกออเดอร์
+                </button>
+                <button type="button" id="inspect-approve-btn" onclick="confirmApproveFromInspect()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black text-xs font-extrabold shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i> ยืนยันอนุมัติ & ส่งโค้ดให้ลูกค้า
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Notification -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
 
@@ -713,7 +842,6 @@
         const STORAGE_KEY = 'CARCODES24H_STORE_DATA_V3';
         const DEVICE_ID_KEY = 'CARCODES24H_DEVICE_ID_V1';
         const MAX_ADMIN_DEVICES = 2;
-        const MAX_SLIP_SIZE_BYTES = 3 * 1024 * 1024; // สูงสุด 3MB
 
         const DEFAULT_PRODUCTS = [
             {
@@ -1410,7 +1538,7 @@
             const reqStar = document.getElementById('slip-required-star');
             if (state.requireTransferAndSlip) {
                 reqStar.classList.remove('hidden');
-                setSlipStatus('ต้องโอนเงินเข้าบัญชีร้านและแนบรูปภาพสลิป (JPG/PNG/WEBP ไม่เกิน 3MB) เพื่อส่งคำสั่งซื้อให้แอดมินตรวจสอบและอนุมัติก่อนรับโค้ด', 'info');
+                setSlipStatus('ต้องโอนเงินเข้าบัญชีร้านและแนบไฟล์สลิปเพื่อส่งคำสั่งซื้อให้แอดมินตรวจสอบและอนุมัติก่อนรับโค้ด', 'info');
             } else {
                 reqStar.classList.add('hidden');
                 setSlipStatus('คุณสามารถแนบสลิปเพื่อส่งคำสั่งซื้อให้แอดมินตรวจสอบและอนุมัติส่งโค้ดได้ทันที', 'info');
@@ -1463,7 +1591,7 @@
             }
             resetSlipPreviewUI();
             resetPaymentButtonState();
-            setSlipStatus('ล้างไฟล์สลิปเรียบร้อยแล้ว กรุณาเลือกรูปภาพสลิปใหม่ (JPG/PNG/WEBP ไม่เกิน 3MB)', 'info');
+            setSlipStatus('ล้างไฟล์สลิปเรียบร้อยแล้ว กรุณาเลือกไฟล์สลิปใหม่', 'info');
             showToast('ล้างค่าไฟล์สลิปแล้ว', 'info');
         }
 
@@ -1601,43 +1729,15 @@
             });
         }
 
+        function formatFileSize(bytes) {
+            if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+            return `${(bytes / 1024).toFixed(1)} KB`;
+        }
+
         async function processSlipFile(file) {
             if (!file) return;
 
-            const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
-            const allowedExts = ['.jpg', '.jpeg', '.png', '.webp'];
-            const mimeType = (file.type || '').toLowerCase();
-            const lowerName = (file.name || '').toLowerCase();
-            const hasValidExt = allowedExts.some(ext => lowerName.endsWith(ext));
-
-            if (!allowedTypes.includes(mimeType) || !hasValidExt) {
-                resetSlipPreviewUI();
-                resetPaymentButtonState();
-                const msg = 'ปฏิเสธไฟล์: รองรับเฉพาะไฟล์รูปภาพ JPG, PNG หรือ WEBP เท่านั้นและล้างค่าไฟล์แล้ว';
-                setSlipStatus(msg, 'error');
-                showToast(msg, 'error');
-                return;
-            }
-
-            if (file.size <= 0 || file.size < 512) {
-                resetSlipPreviewUI();
-                resetPaymentButtonState();
-                const msg = 'ปฏิเสธไฟล์: ขนาดไฟล์เล็กผิดปกติ ไม่ใช่ภาพสลิปที่สมบูรณ์';
-                setSlipStatus(msg, 'error');
-                showToast(msg, 'error');
-                return;
-            }
-
-            if (file.size > MAX_SLIP_SIZE_BYTES) {
-                resetSlipPreviewUI();
-                resetPaymentButtonState();
-                const msg = 'ปฏิเสธไฟล์: ขนาดไฟล์สลิปเกิน 3MB กรุณาเลือกไฟล์ใหม่ (ล้างค่าไฟล์แล้ว)';
-                setSlipStatus(msg, 'error');
-                showToast(msg, 'error');
-                return;
-            }
-
-            setSlipStatus('กำลังอ่านและตรวจสอบรูปภาพสลิป...', 'info');
+            setSlipStatus('กำลังอ่านไฟล์สลิป...', 'info');
 
             try {
                 const slipHash = await computeSlipSha256(file);
@@ -1652,51 +1752,34 @@
                 }
 
                 const base64 = await readFileAsDataUrl(file);
-                if (!base64.startsWith('data:image/')) {
-                    resetSlipPreviewUI();
-                    resetPaymentButtonState();
-                    const msg = 'ปฏิเสธไฟล์: ไฟล์ที่เลือกไม่ใช่รูปภาพที่ถูกต้อง';
-                    setSlipStatus(msg, 'error');
-                    showToast(msg, 'error');
-                    return;
-                }
-
-                const dimCheck = await validateImageDimensions(base64);
-                if (!dimCheck.valid) {
-                    resetSlipPreviewUI();
-                    resetPaymentButtonState();
-                    const msg = 'ปฏิเสธไฟล์: ภาพสลิปเล็กเกินไปหรือไม่สามารถยืนยันว่าเป็นภาพจริงได้ (ขั้นต่ำ 150x150px)';
-                    setSlipStatus(msg, 'error');
-                    showToast(msg, 'error');
-                    return;
-                }
+                const isImageData = base64.startsWith('data:image/');
 
                 uploadedSlipBase64 = base64;
-                uploadedSlipFileName = file.name || 'slip-image.jpg';
+                uploadedSlipFileName = file.name || 'slip-file';
                 uploadedSlipHash = slipHash;
                 uploadedSlipVerified = true;
-                uploadedSlipWarning = dimCheck.warning || '';
+                uploadedSlipWarning = '';
 
                 document.getElementById('slip-upload-placeholder').classList.add('hidden');
                 const preview = document.getElementById('slip-preview-img');
-                preview.src = uploadedSlipBase64;
-                preview.classList.remove('hidden');
+                if (isImageData) {
+                    preview.src = uploadedSlipBase64;
+                    preview.classList.remove('hidden');
+                } else {
+                    preview.src = '';
+                    preview.classList.add('hidden');
+                }
 
                 const fnameEl = document.getElementById('slip-file-name');
-                fnameEl.textContent = `ไฟล์สลิป: ${uploadedSlipFileName} (${dimCheck.width}x${dimCheck.height}px • ${(file.size / 1024).toFixed(1)} KB)`;
+                fnameEl.textContent = `ไฟล์สลิป: ${uploadedSlipFileName} (${formatFileSize(file.size)})`;
                 fnameEl.classList.remove('hidden');
 
                 const clearBtn = document.getElementById('clear-slip-btn');
                 if (clearBtn) clearBtn.classList.remove('hidden');
 
                 resetPaymentButtonState();
-                if (uploadedSlipWarning) {
-                    setSlipStatus(`${uploadedSlipWarning} — กด "ส่งสลิปและรอแอดมินอนุมัติ" เพื่อส่งคำสั่งซื้อ`, 'warning');
-                    showToast('แนบสลิปแล้ว (พบอัตราส่วนภาพกว้างผิดปกติ ให้แอดมินตรวจอีกครั้ง)', 'info');
-                } else {
-                    setSlipStatus(`ตรวจสอบไฟล์สลิปเบื้องต้นผ่าน: พร้อมกด "ส่งสลิปและรอแอดมินอนุมัติ" สำหรับยอด ฿${currentCheckoutAmount}`, 'success');
-                    showToast('แนบและตรวจสอบไฟล์สลิปเรียบร้อยแล้ว', 'success');
-                }
+                setSlipStatus(`แนบไฟล์สลิปเรียบร้อย: พร้อมกด "ส่งสลิปและรอแอดมินอนุมัติ" สำหรับยอด ฿${currentCheckoutAmount}`, 'success');
+                showToast('แนบไฟล์สลิปเรียบร้อยแล้ว', 'success');
             } catch (err) {
                 resetSlipPreviewUI();
                 resetPaymentButtonState();
@@ -1858,7 +1941,7 @@
                             </div>
                         `).join('')
                         : `<div class="text-xs ${isRejected ? 'text-red-300 bg-red-950/30 border-red-500/20' : 'text-amber-300/90 bg-amber-950/30 border-amber-500/20'} border rounded-lg p-2.5">
-                            ${isRejected ? 'ออเดอร์ถูกปฏิเสธหรือยกเลิกโดยแอดมิน (สลิปไม่ถูกต้องหรือยอดไม่ตรง)' : 'รอแอดมินตรวจสอบสลิปและกดอนุมัติส่งโค้ด'}
+                            ${isRejected ? (order.adminNote ? `ออเดอร์ถูกปฏิเสธ: ${order.adminNote}` : 'ออเดอร์ถูกปฏิเสธหรือยกเลิกโดยแอดมิน (สลิปไม่ถูกต้องหรือยอดไม่ตรง)') : 'รอแอดมินตรวจสอบสลิปและกดอนุมัติส่งโค้ด'}
                         </div>`;
 
                     item.innerHTML = `
@@ -1880,6 +1963,7 @@
                                 ${slipSrc ? `<button onclick="openSlipModal('${order.id}')" class="text-[11px] text-purple-300 hover:text-purple-200 underline flex items-center gap-1"><i data-lucide="image" class="w-3 h-3"></i> ดูสลิปที่แนบ</button>` : ''}
                             </div>
                             <div class="space-y-1.5">${codesHtml}</div>
+                            ${isDone && order.adminNote ? `<div class="text-[11px] text-emerald-300/80 pt-1">หมายเหตุแอดมิน: ${order.adminNote}</div>` : ''}
                         </div>
                     `;
                     list.appendChild(item);
@@ -1897,11 +1981,26 @@
             const order = state.orders.find(o => o.id === orderId);
             const slipSrc = order?.slipImage || order?.slipData;
             if (!order || !slipSrc) {
-                showToast('ไม่พบภาพสลิปสำหรับออเดอร์นี้', 'error');
+                showToast('ไม่พบไฟล์สลิปสำหรับออเดอร์นี้', 'error');
                 return;
             }
-            document.getElementById('slip-modal-img').src = slipSrc;
-            document.getElementById('slip-modal-meta').textContent = `ออเดอร์ #${order.id} • ผู้ซื้อ ${order.customer} • ไฟล์: ${order.slipFileName || order.slipName || '-'} • ยอด ฿${Number(order.price).toFixed(2)}`;
+            const imgEl = document.getElementById('slip-modal-img');
+            const metaEl = document.getElementById('slip-modal-meta');
+            const fileName = order.slipFileName || order.slipName || 'slip-file';
+            if (typeof slipSrc === 'string' && slipSrc.startsWith('data:image/')) {
+                imgEl.src = slipSrc;
+                imgEl.classList.remove('hidden');
+                metaEl.innerHTML = `ออเดอร์ #${order.id} • ผู้ซื้อ ${order.customer} • ไฟล์: ${fileName} • ยอด ฿${Number(order.price).toFixed(2)}`;
+            } else {
+                imgEl.src = '';
+                imgEl.classList.add('hidden');
+                metaEl.innerHTML = `
+                    <div class="mb-2">ออเดอร์ #${order.id} • ผู้ซื้อ ${order.customer} • ไฟล์: <span class="text-white font-semibold">${fileName}</span> • ยอด ฿${Number(order.price).toFixed(2)}</div>
+                    <a href="${slipSrc}" download="${fileName}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition">
+                        <i data-lucide="download" class="w-4 h-4"></i> ดาวน์โหลด / เปิดไฟล์สลิป
+                    </a>
+                `;
+            }
             document.getElementById('slip-view-modal').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -2000,9 +2099,37 @@
                 manageList.appendChild(card);
             });
 
+            const pendingCount = state.orders.filter(o => o.status !== 'จัดส่งสำเร็จ' && o.status !== 'ปฏิเสธ / ยกเลิก').length;
+            const pendingBadge = document.getElementById('pending-orders-badge');
+            if (pendingBadge) {
+                pendingBadge.textContent = `รอตรวจสอบ ${pendingCount} รายการ`;
+            }
+
+            const searchTerm = (document.getElementById('admin-order-search')?.value || '').trim().toLowerCase();
+            const filteredOrders = state.orders.filter(o => {
+                const isDone = o.status === 'จัดส่งสำเร็จ';
+                const isRejected = o.status === 'ปฏิเสธ / ยกเลิก';
+                const isPending = !isDone && !isRejected;
+
+                if (adminOrderFilter === 'pending' && !isPending) return false;
+                if (adminOrderFilter === 'approved' && !isDone) return false;
+                if (adminOrderFilter === 'rejected' && !isRejected) return false;
+
+                if (searchTerm) {
+                    const hay = `${o.id} ${o.customer} ${o.itemsSummary} ${o.slipFileName || ''}`.toLowerCase();
+                    if (!hay.includes(searchTerm)) return false;
+                }
+                return true;
+            });
+
             const tbody = document.getElementById('admin-orders-table');
             tbody.innerHTML = '';
-            state.orders.forEach((o, index) => {
+
+            if (filteredOrders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-gray-500 text-xs">ไม่พบรายการออเดอร์ที่ตรงกับเงื่อนไข</td></tr>`;
+            }
+
+            filteredOrders.forEach((o) => {
                 const isDone = o.status === 'จัดส่งสำเร็จ';
                 const isRejected = o.status === 'ปฏิเสธ / ยกเลิก';
                 const codesArr = Array.isArray(o.deliveredCodes)
@@ -2010,38 +2137,57 @@
                     : (o.deliveredCode ? [o.deliveredCode] : []);
                 const slipSrc = o.slipImage || o.slipData;
 
+                const isSlipImg = typeof slipSrc === 'string' && slipSrc.startsWith('data:image/');
                 const slipCellHtml = slipSrc
                     ? `
                         <div class="flex items-center gap-2">
-                            <img src="${slipSrc}" onclick="openSlipModal('${o.id}')" alt="สลิป #${o.id}" class="w-11 h-14 rounded-lg object-cover border border-purple-500/40 cursor-pointer hover:scale-105 transition shrink-0" title="คลิกเพื่อขยายดูสลิปเต็มจอ">
+                            ${isSlipImg
+                                ? `<img src="${slipSrc}" onclick="openOrderInspectModal('${o.id}')" alt="สลิป #${o.id}" class="w-11 h-14 rounded-lg object-cover border border-purple-500/40 cursor-pointer hover:scale-105 transition shrink-0" title="คลิกเพื่อเช็คออเดอร์และสลิป">`
+                                : `<div onclick="openOrderInspectModal('${o.id}')" class="w-11 h-14 rounded-lg bg-purple-950/60 border border-purple-500/40 flex items-center justify-center cursor-pointer shrink-0 text-purple-300" title="คลิกเพื่อเช็คออเดอร์และสลิป"><i data-lucide="file-text" class="w-5 h-5"></i></div>`}
                             <div class="min-w-0">
                                 <button type="button" onclick="openSlipModal('${o.id}')" class="px-2 py-1 rounded-lg bg-purple-600/20 hover:bg-purple-600/35 text-purple-300 text-[11px] font-semibold flex items-center gap-1 transition">
-                                    <i data-lucide="maximize-2" class="w-3 h-3"></i> ขยายดูสลิป
+                                    <i data-lucide="maximize-2" class="w-3 h-3"></i> ดูสลิป
                                 </button>
-                                <div class="text-[10px] text-gray-400 truncate max-w-[110px] mt-0.5">${o.slipFileName || o.slipName || ''}</div>
-                                ${o.slipWarning ? `<div class="text-[10px] text-amber-300 leading-tight mt-0.5">สัดส่วนกว้างผิดปกติ</div>` : ''}
+                                <div class="text-[10px] text-gray-400 truncate max-w-[100px] mt-0.5">${o.slipFileName || o.slipName || ''}</div>
                             </div>
                         </div>
                     `
                     : `<span class="text-[11px] text-gray-500">${o.slipFileName || o.slipName || '-'}</span>`;
 
-                let actionCellHtml = '';
+                let statusAndCodeHtml = '';
                 if (isDone) {
-                    actionCellHtml = `<span class="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-medium">จัดส่งสำเร็จ</span>`;
+                    statusAndCodeHtml = `
+                        <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 font-semibold text-[11px] mb-1">จัดส่งสำเร็จ</span>
+                        <div class="font-mono text-emerald-300 text-[11px] break-all">${codesArr.length > 0 ? codesArr.join(', ') : '-'}</div>
+                    `;
                 } else if (isRejected) {
-                    actionCellHtml = `<span class="px-2 py-1 rounded-md bg-red-500/10 text-red-400 font-medium">ปฏิเสธ / ยกเลิก</span>`;
+                    statusAndCodeHtml = `
+                        <span class="inline-block px-2 py-0.5 rounded-md bg-red-500/15 text-red-400 font-semibold text-[11px]">ปฏิเสธ / ยกเลิก</span>
+                        ${o.adminNote ? `<div class="text-[10px] text-red-300/80 mt-0.5 truncate max-w-[140px]">${o.adminNote}</div>` : ''}
+                    `;
                 } else {
-                    actionCellHtml = `
-                        <div class="flex flex-col sm:flex-row items-end sm:items-center justify-end gap-1.5">
-                            <button type="button" onclick="adminManualFulfill(${index})" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-black font-bold transition whitespace-nowrap">
-                                อนุมัติและส่งโค้ด
+                    statusAndCodeHtml = `
+                        <span class="inline-block px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 font-semibold text-[11px]">รอตรวจสลิป</span>
+                        <div class="text-[10px] text-gray-400 mt-0.5">ยังไม่ได้จ่ายโค้ด</div>
+                    `;
+                }
+
+                const actionCellHtml = isDone || isRejected
+                    ? `
+                        <button type="button" onclick="openOrderInspectModal('${o.id}')" class="px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 border border-gray-700 text-gray-200 font-semibold transition inline-flex items-center gap-1 whitespace-nowrap">
+                            <i data-lucide="eye" class="w-3.5 h-3.5 text-blue-400"></i> ดูรายละเอียด
+                        </button>
+                    `
+                    : `
+                        <div class="flex flex-col items-end gap-1.5">
+                            <button type="button" onclick="openOrderInspectModal('${o.id}')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold transition inline-flex items-center gap-1 whitespace-nowrap shadow">
+                                <i data-lucide="search-check" class="w-3.5 h-3.5"></i> เช็คออเดอร์ / อนุมัติ
                             </button>
-                            <button type="button" onclick="adminRejectOrder(${index})" class="px-2.5 py-1.5 rounded-lg bg-red-600/25 hover:bg-red-600/45 border border-red-500/40 text-red-300 font-semibold transition whitespace-nowrap">
-                                ปฏิเสธ / ยกเลิก
+                            <button type="button" onclick="quickApproveOrder('${o.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold transition whitespace-nowrap">
+                                อนุมัติด่วน
                             </button>
                         </div>
                     `;
-                }
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
@@ -2052,7 +2198,7 @@
                         <div class="text-emerald-400 font-bold">฿${Number(o.price).toFixed(2)}</div>
                     </td>
                     <td class="py-3 px-2">${slipCellHtml}</td>
-                    <td class="py-3 px-2 font-mono text-emerald-400 text-[11px]">${codesArr.length > 0 ? codesArr.join(', ') : '-'}</td>
+                    <td class="py-3 px-2">${statusAndCodeHtml}</td>
                     <td class="py-3 px-2 text-right">${actionCellHtml}</td>
                 `;
                 tbody.appendChild(tr);
@@ -2422,49 +2568,249 @@
             }
         }
 
-        function adminManualFulfill(orderIndex) {
-            const order = state.orders[orderIndex];
-            if (!order) return;
+        let adminOrderFilter = 'all';
+        let inspectingOrderId = null;
 
-            if (!Array.isArray(order.deliveredCodes)) {
-                order.deliveredCodes = order.deliveredCode ? [order.deliveredCode] : [];
-            }
+        function setAdminOrderFilter(filterKey) {
+            adminOrderFilter = filterKey;
+            ['all', 'pending', 'approved', 'rejected'].forEach(k => {
+                const btn = document.getElementById(`filter-tab-${k}`);
+                if (!btn) return;
+                if (k === filterKey) {
+                    btn.className = 'px-3 py-1.5 rounded-lg font-semibold bg-blue-600 text-white transition';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700 transition';
+                }
+            });
+            renderAdminDashboard();
+        }
 
-            if (order.deliveredCodes.length === 0) {
-                const parts = String(order.itemsSummary || '').split(',').map(s => s.trim());
-                parts.forEach(part => {
-                    const match = part.match(/^(.*?)\s*x(\d+)$/);
-                    const targetName = match ? match[1].trim() : part;
-                    const qty = match ? parseInt(match[2], 10) : 1;
-                    const carProd = carProducts.find(c => c.name === targetName);
+        function previewStockCodesForOrder(order) {
+            const codes = [];
+            const statusNotes = [];
+            const parts = String(order.itemsSummary || '').split(',').map(s => s.trim()).filter(Boolean);
+            parts.forEach(part => {
+                const match = part.match(/^(.*?)\s*x(\d+)$/);
+                const targetName = match ? match[1].trim() : part;
+                const qty = match ? parseInt(match[2], 10) : 1;
+                const carProd = carProducts.find(c => c.name === targetName);
+                const avail = carProd ? carProd.codes.length : 0;
+                statusNotes.push(`${targetName}: ต้องการ ${qty} โค้ด (ในคลังมี ${avail} โค้ด)`);
+                for (let i = 0; i < qty; i++) {
+                    if (carProd && carProd.codes[i]) {
+                        codes.push(carProd.codes[i]);
+                    } else {
+                        codes.push('CAR-VIP-' + Math.floor(1000 + Math.random() * 9000));
+                    }
+                }
+            });
+            return { codes, stockSummary: statusNotes.join(' • ') };
+        }
+
+        function consumeMatchingStockCodes(order, chosenCodes) {
+            const parts = String(order.itemsSummary || '').split(',').map(s => s.trim()).filter(Boolean);
+            parts.forEach(part => {
+                const match = part.match(/^(.*?)\s*x(\d+)$/);
+                const targetName = match ? match[1].trim() : part;
+                const qty = match ? parseInt(match[2], 10) : 1;
+                const carProd = carProducts.find(c => c.name === targetName);
+                if (carProd && carProd.codes.length > 0) {
                     for (let i = 0; i < qty; i++) {
-                        if (carProd && carProd.codes.length > 0) {
-                            order.deliveredCodes.push(carProd.codes.shift());
-                        } else {
-                            order.deliveredCodes.push('CAR-VIP-' + Math.floor(1000 + Math.random() * 9000));
+                        if (carProd.codes.length > 0) {
+                            const idxInStock = carProd.codes.findIndex(c => chosenCodes.includes(c));
+                            if (idxInStock !== -1) {
+                                carProd.codes.splice(idxInStock, 1);
+                            } else {
+                                carProd.codes.shift();
+                            }
                         }
                     }
-                });
+                }
+            });
+        }
+
+        function openOrderInspectModal(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            inspectingOrderId = order.id;
+            const isDone = order.status === 'จัดส่งสำเร็จ';
+            const isRejected = order.status === 'ปฏิเสธ / ยกเลิก';
+
+            document.getElementById('inspect-modal-title').textContent = `เช็คออเดอร์ #${order.id}`;
+            document.getElementById('inspect-customer').textContent = order.customer;
+            document.getElementById('inspect-time').textContent = order.time || '-';
+            document.getElementById('inspect-account').textContent = order.receivingAccountLabel || 'บัญชีร้านค้า';
+            document.getElementById('inspect-items').textContent = order.itemsSummary || '-';
+            document.getElementById('inspect-price').textContent = `฿${Number(order.price).toFixed(2)}`;
+
+            const statusBadge = document.getElementById('inspect-status-badge');
+            if (isDone) {
+                statusBadge.textContent = 'จัดส่งสำเร็จ';
+                statusBadge.className = 'px-2.5 py-0.5 rounded-full font-bold text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+            } else if (isRejected) {
+                statusBadge.textContent = 'ปฏิเสธ / ยกเลิก';
+                statusBadge.className = 'px-2.5 py-0.5 rounded-full font-bold text-xs bg-red-500/15 text-red-400 border border-red-500/30';
+            } else {
+                statusBadge.textContent = 'รอแอดมินตรวจสลิป';
+                statusBadge.className = 'px-2.5 py-0.5 rounded-full font-bold text-xs bg-amber-500/15 text-amber-300 border border-amber-500/30';
             }
 
+            // Slip preview inside inspect modal
+            const slipSrc = order.slipImage || order.slipData;
+            const fileName = order.slipFileName || order.slipName || 'ไม่มีไฟล์สลิป';
+            document.getElementById('inspect-slip-filename').textContent = fileName;
+
+            const imgEl = document.getElementById('inspect-slip-img');
+            const nonImgBox = document.getElementById('inspect-slip-non-img');
+            const emptyBox = document.getElementById('inspect-slip-empty');
+            const zoomBtn = document.getElementById('inspect-zoom-slip-btn');
+
+            imgEl.classList.add('hidden');
+            nonImgBox.classList.add('hidden');
+            emptyBox.classList.add('hidden');
+
+            if (slipSrc && typeof slipSrc === 'string') {
+                zoomBtn.classList.remove('hidden');
+                if (slipSrc.startsWith('data:image/')) {
+                    imgEl.src = slipSrc;
+                    imgEl.classList.remove('hidden');
+                } else {
+                    nonImgBox.classList.remove('hidden');
+                    document.getElementById('inspect-slip-non-img-name').textContent = fileName;
+                    const dl = document.getElementById('inspect-slip-download-link');
+                    dl.href = slipSrc;
+                    dl.download = fileName;
+                }
+            } else {
+                zoomBtn.classList.add('hidden');
+                emptyBox.classList.remove('hidden');
+            }
+
+            // Codes textarea & stock check
+            const textarea = document.getElementById('inspect-codes-textarea');
+            const stockHint = document.getElementById('inspect-stock-check-hint');
+            const autoFillBtn = document.getElementById('inspect-autofill-codes-btn');
+            const approveBtn = document.getElementById('inspect-approve-btn');
+            const rejectBtn = document.getElementById('inspect-reject-btn');
+            const noteInput = document.getElementById('inspect-admin-note');
+
+            noteInput.value = order.adminNote || '';
+
+            if (isDone) {
+                const existingCodes = Array.isArray(order.deliveredCodes) ? order.deliveredCodes : [];
+                textarea.value = existingCodes.join('\n');
+                textarea.readOnly = true;
+                stockHint.textContent = `ออเดอร์นี้อนุมัติและจัดส่งแล้วจำนวน ${existingCodes.length} โค้ด`;
+                autoFillBtn.classList.add('hidden');
+                approveBtn.classList.add('hidden');
+                rejectBtn.classList.add('hidden');
+            } else if (isRejected) {
+                textarea.value = '';
+                textarea.readOnly = true;
+                stockHint.textContent = 'ออเดอร์นี้ถูกปฏิเสธ/ยกเลิกแล้ว';
+                autoFillBtn.classList.add('hidden');
+                approveBtn.classList.add('hidden');
+                rejectBtn.classList.add('hidden');
+            } else {
+                const preview = previewStockCodesForOrder(order);
+                textarea.value = preview.codes.join('\n');
+                textarea.readOnly = false;
+                stockHint.textContent = `เช็คสต็อก: ${preview.stockSummary}`;
+                autoFillBtn.classList.remove('hidden');
+                approveBtn.classList.remove('hidden');
+                rejectBtn.classList.remove('hidden');
+            }
+
+            document.getElementById('order-inspect-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeOrderInspectModal() {
+            document.getElementById('order-inspect-modal').classList.add('hidden');
+            inspectingOrderId = null;
+        }
+
+        function openSlipModalFromInspect() {
+            if (inspectingOrderId) {
+                openSlipModal(inspectingOrderId);
+            }
+        }
+
+        function autoFillCodesForInspectOrder() {
+            if (!inspectingOrderId) return;
+            const order = state.orders.find(o => o.id === inspectingOrderId);
+            if (!order) return;
+            const preview = previewStockCodesForOrder(order);
+            document.getElementById('inspect-codes-textarea').value = preview.codes.join('\n');
+            document.getElementById('inspect-stock-check-hint').textContent = `เช็คสต็อก: ${preview.stockSummary}`;
+            showToast('ดึงโค้ดจากคลังตามรายการสั่งซื้อเรียบร้อยแล้ว', 'info');
+        }
+
+        function confirmApproveFromInspect() {
+            if (!inspectingOrderId) return;
+            const order = state.orders.find(o => o.id === inspectingOrderId);
+            if (!order) return;
+
+            const rawCodes = document.getElementById('inspect-codes-textarea').value.trim();
+            const chosenCodes = rawCodes
+                ? rawCodes.split('\n').map(c => c.trim()).filter(c => c.length > 0)
+                : [];
+
+            if (chosenCodes.length === 0) {
+                showToast('กรุณาระบุโค้ดรถอย่างน้อย 1 โค้ดก่อนกดอนุมัติส่งโค้ด', 'error');
+                return;
+            }
+
+            const adminNote = document.getElementById('inspect-admin-note').value.trim();
+            consumeMatchingStockCodes(order, chosenCodes);
+
+            order.deliveredCodes = chosenCodes;
             order.status = 'จัดส่งสำเร็จ';
+            order.adminNote = adminNote;
+            order.approvedAt = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+
+            persistData();
+            closeOrderInspectModal();
+            renderAdminDashboard();
+            renderCarCodes();
+            updateCartAndSummary();
+            showToast(`อนุมัติออเดอร์ #${order.id} และส่ง ${chosenCodes.length} โค้ดให้ ${order.customer} เรียบร้อยแล้ว!`, 'success');
+        }
+
+        function confirmRejectFromInspect() {
+            if (!inspectingOrderId) return;
+            const order = state.orders.find(o => o.id === inspectingOrderId);
+            if (!order) return;
+
+            const adminNote = document.getElementById('inspect-admin-note').value.trim();
+            order.status = 'ปฏิเสธ / ยกเลิก';
+            order.deliveredCodes = [];
+            order.adminNote = adminNote || 'สลิปไม่ถูกต้องหรือยอดโอนไม่ตรงตามรายการ';
+
+            persistData();
+            closeOrderInspectModal();
+            renderAdminDashboard();
+            updateCartAndSummary();
+            showToast(`ปฏิเสธ / ยกเลิกออเดอร์ #${order.id} เรียบร้อยแล้ว`, 'info');
+        }
+
+        function quickApproveOrder(orderId) {
+            const order = state.orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            const preview = previewStockCodesForOrder(order);
+            consumeMatchingStockCodes(order, preview.codes);
+
+            order.deliveredCodes = preview.codes;
+            order.status = 'จัดส่งสำเร็จ';
+            order.approvedAt = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.';
+
             persistData();
             renderAdminDashboard();
             renderCarCodes();
             updateCartAndSummary();
-            showToast(`อนุมัติสลิปและส่งโค้ดออเดอร์ #${order.id} เรียบร้อยแล้ว`, 'success');
-        }
-
-        function adminRejectOrder(orderIndex) {
-            const order = state.orders[orderIndex];
-            if (!order) return;
-
-            order.status = 'ปฏิเสธ / ยกเลิก';
-            order.deliveredCodes = [];
-            persistData();
-            renderAdminDashboard();
-            updateCartAndSummary();
-            showToast(`ปฏิเสธ / ยกเลิกออเดอร์ #${order.id} เรียบร้อยแล้ว`, 'info');
+            showToast(`อนุมัติด่วนออเดอร์ #${order.id} และส่งโค้ดเรียบร้อยแล้ว`, 'success');
         }
     </script>
 </body>
